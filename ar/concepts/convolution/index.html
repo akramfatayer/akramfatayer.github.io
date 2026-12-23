@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>الالتفاف | د. أكرم فطاير</title>
+    <meta name="description" content="مرّر شبكة صغيرة من الأوزان فوق الصورة، وخذ في كل موضع الضرب النقطي مع الرقعة التي تحتها. الطمس، وكشف الحواف، وكل طبقة في الشبكة الالتفافية هي هذه العملية الواحدة." />
+    <meta name="author" content="Dr. Akram Fatayer" />
+    <meta name="google-site-verification" content="lrMjaaRuYQvpWX1f6tl5pD6hZOE3_OjtWhBGfzP9HAA" />
+    <link rel="canonical" href="https://akramfatayer.github.io/ar/concepts/convolution" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="د. أكرم فطاير" />
+    <meta property="og:url" content="https://akramfatayer.github.io/ar/concepts/convolution" />
+    <meta property="og:title" content="الالتفاف | د. أكرم فطاير" />
+    <meta property="og:description" content="مرّر شبكة صغيرة من الأوزان فوق الصورة، وخذ في كل موضع الضرب النقطي مع الرقعة التي تحتها. الطمس، وكشف الحواف، وكل طبقة في الشبكة الالتفافية هي هذه العملية الواحدة." />
+    <meta property="og:image" content="https://akramfatayer.github.io/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="الالتفاف | د. أكرم فطاير" />
+    <meta name="twitter:description" content="مرّر شبكة صغيرة من الأوزان فوق الصورة، وخذ في كل موضع الضرب النقطي مع الرقعة التي تحتها. الطمس، وكشف الحواف، وكل طبقة في الشبكة الالتفافية هي هذه العملية الواحدة." />
+    <meta name="twitter:image" content="https://akramfatayer.github.io/og-image.png" />
+
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310419663031523490/FDenQU28atSf68C5XMEerS/brand-logo-GC4nddRHP8dwUcEenUd4yb.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-BPPAV52n.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-58fRYsYO.css">
+  <link rel="alternate" hreflang="en" href="https://akramfatayer.github.io/concepts/convolution" /><link rel="alternate" hreflang="ar" href="https://akramfatayer.github.io/ar/concepts/convolution" /><link rel="alternate" hreflang="x-default" href="https://akramfatayer.github.io/concepts/convolution" /><script>document.documentElement.setAttribute("data-js","")</script><style>[data-js] #prerender{display:none!important}</style></head>
+
+  <body>
+    <div id="root"></div>
+    <div id="prerender" lang="ar" dir="rtl"><div><nav><a href="/ar/"> <span>د. أكرم فطاير</span></a><div><a href="/ar/#about">نبذة</a><a href="/ar/#research">البحث</a><a href="/ar/#courses">المقررات</a><a href="/ar/#contact">تواصل</a> <button>English</button></div> <button>English</button></nav><div><div> <button>رجوع</button><a href="/ar/concepts">كل المفاهيم</a></div><p>مفهوم</p><h1>الالتفاف</h1><p>مرّر شبكة صغيرة من الأوزان فوق الصورة، وخذ في كل موضع الضرب النقطي مع الرقعة التي تحتها. الطمس، وكشف الحواف، وكل طبقة في الشبكة الالتفافية هي هذه العملية الواحدة.</p><p>قراءة اختيارية: لا شيء هنا يُحتسب في النجوم أو رموز الإكمال.</p></div><div><div><h2>الفكرة</h2><p><strong>النواة</strong> ⁦(Kernel)⁩، أو المرشّح ⁦(Filter)⁩، شبكة صغيرة من الأوزان، ولتكن ⁦3 × 3⁩. ضعها على الصورة، واضرب كل وزن في البكسل الذي تحته، واجمع النواتج، واكتب المجموع في المخرج. ثم تحرّك بكسلاً وكرّر، حتى تمرّ النواة بكل المواضع. شبكة المجاميع هي المخرج، وتسمى في الشبكة الالتفافية <strong>خريطة الميزات</strong> ⁦(Feature map)⁩. هذا هو الالتفاف ⁦(Convolution)⁩.</p><p>كل مجموع <a href="/ar/concepts/dot-product">ضربٌ نقطي</a>، فهو يقيس الاتفاق: يكون كبيراً موجباً حيث تشبه الرقعة النواة، وكبيراً سالباً حيث تشبه الرقعة النواة بعد قلب إشاراتها، وقرب الصفر حيث الرقعة مستوية أو لا علاقة لها بالنمط. وفي نواة الحواف تدل الإشارة على اتجاه تغيّر السطوع: والإشارتان كلتاهما حواف.</p><p>تُستخدم الأوزان نفسها في كل موضع، ولذلك نتيجتان. لنواة ⁦3 × 3⁩ تسعة أوزان فقط مهما كبرت الصورة. وإذا انزاح الدخل انزاح المخرج معه بالمقدار نفسه: تجد النواة نمطها أينما كان. وتسمى هذه الخاصية <strong>التكافؤ مع الإزاحة</strong> ⁦(Shift equivariance)⁩.</p><p>يتحكم إعدادان في حجم المخرج. <strong>الحشو</strong> ⁦(Padding)⁩ P يضيف إطاراً، من الأصفار عادةً، لتستطيع النواة الجلوس على بكسلات الحافة أيضاً؛ و<strong>الخطوة</strong> ⁦(Stride)⁩ S هي المسافة التي تقفزها النواة بين موضعين. ولدخل عرضه W ونواة حجمها K، يعطي عرضَ المخرج القانونُ الثاني أدناه.</p><div><div dir="ltr"><p>y[i, j] = Σₘ Σₙ k[m, n] · x[i + m, j + n] + b</p><p>O = ⌊(W − K + 2P) / S⌋ + 1</p></div><p>x الدخل، وk النواة، وb التحيّز ⁦(Bias)⁩ (تتعلم الطبقة الالتفافية تحيّزاً لكل مرشّح؛ والمرشّحات المصمَّمة يدوياً تستخدم ⁦b = 0⁩). وm وn يمرّان على صفوف النواة وأعمدتها. و⁦⌊ ⌋⁩ تعني التقريب إلى الأسفل.</p></div></div><div><h2>جرّبها</h2><div><p>صفّ واحد من البكسلات فيه شريط ساطع على خلفية داكنة، ونواة من ثلاثة أوزان. اختر نواة، ثم حرّك النافذة والشريط. راقب إشارات المخرج، وكيف يتحرك المخرج حين يتحرك الشريط.</p><div><div><div><p>النواة</p><div> <button>حافة</button> <button>طمس</button> <button>تحديد</button> <button>مطابقة</button></div></div><div><div><p>الحشو P</p><div> <button>0</button> <button>1</button></div></div><div><p>الخطوة S</p><div> <button>1</button> <button>2</button></div></div></div> <span> <span>موضع النافذة</span><span dir="ltr" lang="en">i = 3</span></span> <span> <span>موضع الشريط</span><span dir="ltr" lang="en">4</span></span></div><div dir="ltr"><p dir="auto">الدخل x (المتقطع: حشو)</p><div><div>1</div><div>1</div><div>1</div><div>1</div><div>7</div><div>7</div><div>7</div><div>1</div><div>1</div><div>1</div><div>1</div><div>1</div></div><div><div>−1</div><div>0</div><div>1</div></div><p dir="auto">المخرج y</p><div> <button>0</button> <button>0</button> <button>6</button> <button>6</button> <button>0</button> <button>-6</button> <button>-6</button> <button>0</button> <button>0</button> <button>0</button></div></div><div dir="ltr"><p>y[3] = (−1)(1) + (0)(7) + (1)(7) = <strong>6</strong></p><p>حجم المخرج: O = ⌊(12 − 3 + 2·0) / 1⌋ + 1 = <strong>10</strong></p></div><p>نواة الحافة: موجبة حيث يزداد السطوع من اليسار إلى اليمين، وسالبة حيث ينقص، وصفر على الأرض المستوية. والإشارتان كلتاهما حواف.</p></div></div></div><div><h2>أعمق قليلاً</h2><p>بالمعنى الدقيق يقلب الالتفاف النواة قبل تمريرها؛ أما ما تحسبه <code>⁦filter2D⁩</code> في OpenCV و<code>⁦Conv2d⁩</code> في PyTorch، بلا قلب، فيسمى <strong>الارتباط المتقاطع</strong> ⁦(Cross-correlation)⁩. ولا يهم الفرق في النوى المتعلَّمة: تتعلم الشبكة الأوزان مقلوبةً فحسب. وفي الشبكة الالتفافية يمتد كل مرشّح عبر كل قنوات الدخل (لمرشّح ⁦3 × 3⁩ على صورة RGB ⁦3 × 3 × 3 = 27⁩ وزناً زائد تحيّز)، وطبقة فيها ⁦C_out⁩ مرشّحاً تصنع ⁦C_out⁩ خريطة ميزات. والالتفاف وحده خطي: التفافان متتاليان يساويان التفافاً واحداً أكبر. لهذا تتبع كلَّ طبقة التفافية <a href="/ar/concepts/non-linearity">دالةٌ غير خطية</a>، وكثيراً ما يتبعها <a href="/ar/concepts/pooling">التجميع</a>.</p></div><div><h2>أين تلتقي بها</h2><div><a href="/ar/courses/computer-vision/learn/1?concept=convolution#s7"><p>الرؤية الحاسوبية · الصور كبيانات</p><p>7. النواة ⁦(Kernel)⁩ تحوّل الصور</p><p>العملية نفسها: مرّر، واضرب، واجمع، أولاً على صورة ⁦6 × 6⁩، ثم على صور حقيقية بنوى الطمس والتحديد والحواف.</p> <span>افتح الدرس</span></a><a href="/ar/courses/computer-vision/learn/1?concept=convolution#s8"><p>الرؤية الحاسوبية · الصور كبيانات</p><p>8. الحشو ⁦(Padding)⁩ والخطوة ⁦(Stride)⁩</p><p>الحشو والخطوة وقانون حجم المخرج، وأنماط الحدود التي تقرر ما يقع خلف الحافة.</p> <span>افتح الدرس</span></a><a href="/ar/courses/computer-vision/learn/2?concept=convolution#s1"><p>الرؤية الحاسوبية · اكتشاف الميزات</p><p>1. تدرّج الصورة ⁦(Gradient)⁩</p><p>نواتا سوبل تحسبان مشتقات الصورة: كاشف الحواف التفافٌ بنواة فروق.</p> <span>افتح الدرس</span></a><a href="/ar/courses/computer-vision/learn/4?concept=convolution#s2"><p>الرؤية الحاسوبية · الشبكات العصبية الالتفافية</p><p>2. الطبقة الالتفافية</p><p>الطبقة الالتفافية: العملية نفسها بنوى متعلَّمة، عبر عدة قنوات، وخريطة ميزات لكل مرشّح.</p> <span>افتح الدرس</span></a><a href="/ar/courses/computer-vision/learn/4?concept=convolution#s3"><p>الرؤية الحاسوبية · الشبكات العصبية الالتفافية</p><p>3. الخطوة والحشو وحجم الخرج</p><p>التنبؤ بحجم خرائط الميزات في كل طبقة: هكذا تعرف حجم الدخل لأول طبقة متصلة اتصالاً كاملاً.</p> <span>افتح الدرس</span></a></div></div><div><div><h2>يُبنى على</h2><a href="/ar/concepts/dot-product">الضرب النقطي</a></div><div><h2>مفاهيم مرتبطة</h2><div><a href="/ar/concepts/pooling">التجميع</a><a href="/ar/concepts/non-linearity">اللاخطية ودالة ReLU</a></div></div></div></div></div></div>
+    <script
+      defer
+      src="%VITE_ANALYTICS_ENDPOINT%/umami"
+      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+  </body>
+
+</html>

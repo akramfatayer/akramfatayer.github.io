@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>الانحدار التدرّجي | د. أكرم فطاير</title>
+    <meta name="description" content="هكذا يتعلّم النموذج: قِس كيف يتغير الخطأ حين يتغير كل وزن قليلاً (التدرّج)، ثم حرّك كل وزن خطوة صغيرة نحو الأسفل. وكرّر." />
+    <meta name="author" content="Dr. Akram Fatayer" />
+    <meta name="google-site-verification" content="lrMjaaRuYQvpWX1f6tl5pD6hZOE3_OjtWhBGfzP9HAA" />
+    <link rel="canonical" href="https://akramfatayer.github.io/ar/concepts/gradient-descent" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="د. أكرم فطاير" />
+    <meta property="og:url" content="https://akramfatayer.github.io/ar/concepts/gradient-descent" />
+    <meta property="og:title" content="الانحدار التدرّجي | د. أكرم فطاير" />
+    <meta property="og:description" content="هكذا يتعلّم النموذج: قِس كيف يتغير الخطأ حين يتغير كل وزن قليلاً (التدرّج)، ثم حرّك كل وزن خطوة صغيرة نحو الأسفل. وكرّر." />
+    <meta property="og:image" content="https://akramfatayer.github.io/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="الانحدار التدرّجي | د. أكرم فطاير" />
+    <meta name="twitter:description" content="هكذا يتعلّم النموذج: قِس كيف يتغير الخطأ حين يتغير كل وزن قليلاً (التدرّج)، ثم حرّك كل وزن خطوة صغيرة نحو الأسفل. وكرّر." />
+    <meta name="twitter:image" content="https://akramfatayer.github.io/og-image.png" />
+
+    <link rel="icon" type="image/png" href="https://d2xsxph8kpxj0f.cloudfront.net/310419663031523490/FDenQU28atSf68C5XMEerS/brand-logo-GC4nddRHP8dwUcEenUd4yb.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-BPPAV52n.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-58fRYsYO.css">
+  <link rel="alternate" hreflang="en" href="https://akramfatayer.github.io/concepts/gradient-descent" /><link rel="alternate" hreflang="ar" href="https://akramfatayer.github.io/ar/concepts/gradient-descent" /><link rel="alternate" hreflang="x-default" href="https://akramfatayer.github.io/concepts/gradient-descent" /><script>document.documentElement.setAttribute("data-js","")</script><style>[data-js] #prerender{display:none!important}</style></head>
+
+  <body>
+    <div id="root"></div>
+    <div id="prerender" lang="ar" dir="rtl"><div><nav><a href="/ar/"> <span>د. أكرم فطاير</span></a><div><a href="/ar/#about">نبذة</a><a href="/ar/#research">البحث</a><a href="/ar/#courses">المقررات</a><a href="/ar/#contact">تواصل</a> <button>English</button></div> <button>English</button></nav><div><div> <button>رجوع</button><a href="/ar/concepts">كل المفاهيم</a></div><p>مفهوم</p><h1>الانحدار التدرّجي</h1><p>هكذا يتعلّم النموذج: قِس كيف يتغير الخطأ حين يتغير كل وزن قليلاً (التدرّج)، ثم حرّك كل وزن خطوة صغيرة نحو الأسفل. وكرّر.</p><p>قراءة اختيارية: لا شيء هنا يُحتسب في النجوم أو رموز الإكمال.</p></div><div><div><h2>الفكرة</h2><p>يبدأ التدريب بأوزان عشوائية وبـ<strong>خسارة</strong> ⁦(Loss)⁩، رقم يقول كم يخطئ النموذج على بيانات التدريب. والهدف إيجاد أوزان تجعل الخسارة صغيرة.</p><p>يقول <strong>التدرّج</strong> ⁦(Gradient)⁩ للخسارة، لكل وزن، كم ترتفع الخسارة إن ارتفع ذلك الوزن قليلاً. فخطُ في الاتجاه المعاكس: <bdi dir="ltr">w ← w − α ∂L/∂w</bdi>. ويحدد معدل التعلم ⁦(Learning rate)⁩ α حجم الخطوة: إن صغر جداً زحف التدريب، وإن كبر جداً تجاوز الهدف وقد ينفجر.</p><p>لا أحد يضبط أوزان شبكة بيده. جداول التضمين، ومصفوفات الانتباه ⁦W_Q⁩ و⁦W_K⁩ و⁦W_V⁩، ونوى الشبكة التلافيفية ⁦(CNN)⁩: كلها تبدأ عشوائية ويحرّكها الانحدار التدرّجي ⁦(Gradient descent)⁩ قليلاً في كل مرة.</p><div><p>w ← w − α · ∂L/∂w</p><p><bdi dir="ltr">∂L/∂w</bdi> ميل الخسارة بالنسبة إلى الوزن w، وα معدل التعلم. إشارة الطرح تجعل الخطوة تتجه نحو الأسفل.</p></div></div><div><h2>جرّبها</h2><div><p>الخسارة هنا ⁦L(w) = ½ (w − 1)²⁩، وأدناها عند ⁦w = 1⁩. اختر معدل تعلم وخطُ. جرّب ⁦α = 0.3⁩ و1 و1.9، ثم 2.1.</p><div> <span> <span>معدل التعلم α</span><span dir="ltr" lang="en">0.30</span></span><div> <button>خطوة</button> <button>ابدأ من جديد</button></div><div dir="ltr"><p>w = -3.000 L(w) = 8.000 ∂L/∂w = -4.000</p><p>w − α · ∂L/∂w = -3.000 − 0.30 × -4.000 = -1.800</p><p>الخطوات: 0</p></div></div></div></div><div><h2>أعمق قليلاً</h2><p>للشبكات الحقيقية ملايين الأوزان، ويحسب الانتشار العكسي ⁦(Backpropagation)⁩ ميولها كلها في تمريرة خلفية واحدة (الوحدة الثالثة من مقرر الرؤية الحاسوبية). والميل القريب من 0 يعني تعلّماً شبه معدوم: يحدث ذلك حين تتشبّع <a href="/ar/concepts/softmax">softmax</a>، وهذا سبب من أسباب تقييس الانتباه لدرجاته.</p></div><div><h2>أين تلتقي بها</h2><div><a href="/ar/courses/computer-vision/learn/3?concept=gradient-descent#s6"><p>الرؤية الحاسوبية · الشبكات العصبية</p><p>6. الانحدار التدرّجي ⁦(Gradient descent)⁩</p><p>الدرس الكامل: النزول على الخسارة، واختيار معدل التعلم، والتحديث الدفعي والعشوائي والدفعي المصغّر.</p> <span>افتح الدرس</span></a><a href="/ar/courses/computer-vision/learn/4?concept=gradient-descent#s6"><p>الرؤية الحاسوبية · الشبكات العصبية الالتفافية</p><p>6. التدريب: الحلقة والمُحسِّنات</p><p>الزخم وAdam انحدار تدرّجي بخطوة أذكى: سرعة متراكمة، أو حجم خطوة مستقل لكل وزن.</p> <span>افتح الدرس</span></a><a href="/ar/courses/llm/learn/2?concept=gradient-descent#s1"><p>النماذج اللغوية الكبيرة · داخل آلية الانتباه ⁦(Attention)⁩</p><p>1. وجّه استعلاماً ⁦(Query)⁩</p><p>⁦W_Q⁩ و⁦W_K⁩ يجدهما الانحدار التدرّجي. وsoftmax المشبعة لا تُرجع تدرّجاً يُذكر، ولهذا تُقسم الدرجات على ⁦√d⁩.</p> <span>افتح الدرس</span></a><a href="/ar/courses/llm/learn/1?concept=gradient-descent#s6"><p>النماذج اللغوية الكبيرة · من العدّ إلى الرموز ⁦(Tokens)⁩</p><p>6. سياقات متشابهة، متجهات ⁦(Vectors)⁩ متشابهة</p><p>تبدأ صفوف جدول التضمين ⁦(Embedding table)⁩ عشوائية ويعدّلها الانحدار التدرّجي، مثل أي وزن آخر.</p> <span>افتح الدرس</span></a><a href="/ar/courses/llm/learn/3?concept=gradient-descent#s1"><p>النماذج اللغوية الكبيرة · تعلّم، وتوسّع، وفكّ الترميز</p><p>1. التعلّم بالتنبؤ</p><p>التدريب المسبق هو انحدار تدرّجي على خسارة واحدة: ⁦−log p⁩ للرمز التالي، بمتوسط على تريليونات الرموز.</p> <span>افتح الدرس</span></a><a href="/ar/courses/llm/learn/4?concept=gradient-descent#s3"><p>النماذج اللغوية الكبيرة · التكييف والمواءمة</p><p>3. ضبط دقيق حقيقي</p><p>الضبط الدقيق ⁦(Fine-tuning)⁩ هو الانحدار التدرّجي من جديد، على أمثلة قليلة، ومع ⁦LoRA⁩ على 0.9 % من الأوزان فقط: والخسارة لا تحسب إلا الإجابة.</p> <span>افتح الدرس</span></a><a href="/ar/courses/robotics/learn/4?concept=gradient-descent#s8"><p>الروبوتات · خطّط المسار</p><p>8. الاستجابة السريعة: حقول الجهد والطبقات الثلاث</p><p>يتحرك الروبوت في حقل الجهد ⁦(Potential field)⁩ على امتداد ⁦F = −∇U⁩: انحدار تدرّجي على الجهد، نزولاً نحو الهدف. ومثل الانحدار التدرّجي على الخسارة، قد يتوقف عند قيمة صغرى محلية ⁦(Local minimum)⁩.</p> <span>افتح الدرس</span></a></div></div><div><h2>مفاهيم مرتبطة</h2><a href="/ar/concepts/softmax">دالة softmax</a></div></div></div></div>
+    <script
+      defer
+      src="%VITE_ANALYTICS_ENDPOINT%/umami"
+      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+  </body>
+
+</html>
